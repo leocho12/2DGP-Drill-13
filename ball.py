@@ -15,11 +15,14 @@ class Ball:
         self.y = y if y else random.randint(100, common.court.h - 100)
 
     def draw(self):
-        self.image.draw(self.x, self.y)
+        sx = self.x - common.court.window_left  # 화면상의 x위치
+        sy = self.y - common.court.window_bottom  # 화면상의 y위치
+        self.image.draw(sx, sy)
         #draw_rectangle(*self.get_bb())
 
     def update(self):
-        pass
+        self.x = clamp(50.0, self.x, float(common.court.w - 50))
+        self.y = clamp(50.0, self.y, float(common.court.h - 50))
 
     def get_bb(self):
         return self.x - 10, self.y - 10, self.x + 10, self.y + 10
