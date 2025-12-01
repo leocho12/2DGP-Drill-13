@@ -3,6 +3,7 @@ import game_world
 import game_framework
 import random
 import court
+import common
 
 class Ball:
     image = None
@@ -10,12 +11,12 @@ class Ball:
     def __init__(self, x = None, y = None):
         if Ball.image == None:
             Ball.image = load_image('ball21x21.png')
-        self.x = x if x else random.randint(100, self.court.w - 100)
-        self.y = y if y else random.randint(100, self.court.h - 100)
+        self.x = x if x else random.randint(100, common.court.w - 100)
+        self.y = y if y else random.randint(100, common.court.h - 100)
 
     def draw(self):
         self.image.draw(self.x, self.y)
-        draw_rectangle(*self.get_bb())
+        #draw_rectangle(*self.get_bb())
 
     def update(self):
         pass

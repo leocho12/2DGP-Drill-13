@@ -1,5 +1,6 @@
 from pico2d import load_image, get_canvas_width, get_canvas_height, clamp
 import common
+import ball
 
 class Court:
     def __init__(self):
